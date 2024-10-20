@@ -24,4 +24,5 @@ brew install --cask \
   maccy \
   obsidian \
   spacelauncher \
-  spotify
+  spotify \
+  deskpad
