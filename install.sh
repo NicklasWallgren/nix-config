@@ -27,8 +27,8 @@ else
 fi
 
 # Prepare configuration
-cp oh-my-zsh/.zshrc ~/
-cp -r oh-my-zsh/custom $ZSH/
+cp configuration/oh-my-zsh/.zshrc ~/
+cp -r configuration/oh-my-zsh/custom $ZSH/
 cp configuration/.p10k.zsh ~/
 cp configuration/.gitconfig ~/
 
