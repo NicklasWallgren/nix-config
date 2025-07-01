@@ -97,4 +97,6 @@ source $ZSH/custom/general/options.zsh
 # Plugins installed via brew
 source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-source $(brew --prefix)/share/zsh-autocomplete@23.07.13/zsh-autocomplete.plugin.zsh
+
+# Plugins installed from git
+source $HOME/.zsh-plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh

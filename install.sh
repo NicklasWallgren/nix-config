@@ -32,19 +32,51 @@ cp -r configuration/oh-my-zsh/custom $ZSH/
 cp configuration/.p10k.zsh ~/
 cp configuration/.gitconfig ~/
 
-# Install applications
-brew install --cask \
-  docker \
-  firefox \
-  google-chrome \
-  iterm2 \
-  jetbrains-toolbox \
-  maccy \
-  obsidian \
-  spacelauncher \
-  spotify \
-  deskpad \
+# Install
+rm -rf $HOME/.zsh-plugins
+# The behaviour of "recent path" changed after 23.07.13, use an old version to restore functionality, see https://github.com/marlonrichert/zsh-autocomplete/issues/752
+git clone --branch 23.07.13 https://github.com/marlonrichert/zsh-autocomplete.git $HOME/.zsh-plugins/zsh-autocomplete
+
+apps=(
+  "Docker.app"
+  "Firefox.app"
+  "Google Chrome.app"
+  "iTerm.app"
+  "JetBrains Toolbox.app"
+  "Maccy.app"
+  "Obsidian.app"
+  "SpaceLauncher.app"
+  "Spotify.app"
+  "Deskpad.app"
+  "Bitwarden.app"
+)
+
+casks=(
+  docker
+  firefox
+  google-chrome
+  iterm2
+  jetbrains-toolbox
+  maccy
+  obsidian
+  spacelauncher
+  spotify
+  deskpad
   bitwarden
+)
+
+# Install applications
+for i in "${!apps[@]}"; do
+  app="${apps[$i]}"
+  cask="${casks[$i]}"
+
+  if [ -d "/Applications/$app" ]; then
+    echo "✅ $app already installed, skipping..."
+  else
+    echo "📦 Installing $cask..."
+    brew install --cask "$cask"
+  fi
+done
 
 # Prompt for SSH key creation
 read -rp "Do you want to create a new SSH key? (y/n): " CREATE_SSH
