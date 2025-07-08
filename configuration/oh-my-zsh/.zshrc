@@ -101,3 +101,6 @@ source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zs
 
 # Plugins installed from git
 source $HOME/.zsh-plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh
+
+# Local zsh configuration
+[ -f ~/.local.zshrc ] && source ~/.local.zshrc
