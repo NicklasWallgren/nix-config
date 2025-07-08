@@ -5,6 +5,19 @@ set -euo pipefail
 
 export LANG=en_US.UTF-8
 
+# Backup files
+files_to_backup=(".zshrc" ".gitconfig" ".oh-my-zsh" ".p10k.zsh")
+backup_suffix="-pre-dotfiles-install"
+
+for file in "${files_to_backup[@]}"; do
+  if [ -e "$HOME/$file" ]; then
+    echo "Backing up $file"
+    mv "$HOME/$file" "$HOME/${file}${backup_suffix}"
+  else
+    echo "Skipping $file (not found)"
+  fi
+done
+
 # Install brew
 if test ! $(which brew); then
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
