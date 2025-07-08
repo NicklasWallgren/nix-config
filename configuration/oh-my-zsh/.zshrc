@@ -87,6 +87,7 @@ source $ZSH/oh-my-zsh.sh
 
 # Alias configuration
 source $ZSH/custom/aliases/general.zsh
+source $ZSH/custom/aliases/java.zsh
 
 # General configuration
 source $ZSH/custom/general/powerlevel10k.zsh
