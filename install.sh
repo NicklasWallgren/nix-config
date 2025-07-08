@@ -12,7 +12,7 @@ backup_suffix="-pre-dotfiles-install"
 for file in "${files_to_backup[@]}"; do
   if [ -e "$HOME/$file" ]; then
     echo "Backing up $file"
-    mv "$HOME/$file" "$HOME/${file}${backup_suffix}"
+    cp -rf "$HOME/$file" "$HOME/${file}${backup_suffix}"
   else
     echo "Skipping $file (not found)"
   fi
