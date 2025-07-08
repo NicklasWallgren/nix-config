@@ -12,3 +12,5 @@
         enabled = true
 [branch]
         sort = -committerdate
+[pull]
+	rebase = true
