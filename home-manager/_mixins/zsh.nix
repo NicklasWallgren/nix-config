@@ -40,6 +40,7 @@ in
       ignoreDups            = true;
       ignoreSpace           = true;
       expireDuplicatesFirst = true;
+      findNoDups            = true;   # Skip duplicates when searching history
     };
 
     # ── Oh My Zsh ────────────────────────────────────────────────────────
@@ -49,14 +50,14 @@ in
       # zsh-autocomplete must be first (before compinit); zsh-syntax-highlighting must be last.
       plugins = [
         "zsh-autocomplete"
-        "zsh-autosuggestions"
-        "zsh-syntax-highlighting"
         "git"
         "docker"
         "helm"
         "kubectl"
+        "zsh-autosuggestions"
         "awd"
         "process"
+        "zsh-syntax-highlighting"
       ];
       # We load Powerlevel10k ourselves in initContent, so no theme is set here.
       theme = "";
@@ -99,9 +100,6 @@ in
         fi
       '')
       ''
-        # Remove duplicates from history when searching
-        setopt histfindnodups
-
         # Go: add GOPATH/bin to PATH (sessionVariables alone may not propagate in time)
         export PATH="$PATH:$GOPATH/bin"
 
@@ -119,6 +117,10 @@ in
           export SDKMAN_DIR="$(brew --prefix sdkman-cli)/libexec"
           [[ -s "$SDKMAN_DIR/bin/sdkman-init.sh" ]] && source "$SDKMAN_DIR/bin/sdkman-init.sh"
         fi
+
+        # Restore recent path search - https://github.com/marlonrichert/zsh-autocomplete/issues/752
+        zstyle -e ':completion:*:directories' fake '[[ -z $PREFIX$SUFFIX || -d $PREFIX$SUFFIX ]] || +autocomplete:recent-directories'
+        zstyle ':completion:*:directories' sort no
 
         # Powerlevel10k theme
         source "${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme"
