@@ -16,6 +16,18 @@ let
       modules =
         [
           ../darwin/default.nix
+          {
+            # Overlay mas with the unstable version (6.0.1+) to fix the
+            # MASError 5 download failure caused by the old bundled version.
+            # https://github.com/mas-cli/mas/issues/1221
+            nixpkgs.overlays = [
+              (final: _prev: {
+                inherit ((import inputs.nixpkgs-unstable {
+                  inherit (final.stdenv.hostPlatform) system;
+                })) mas;
+              })
+            ];
+          }
         ]
         ++ hostModules
         ++ [

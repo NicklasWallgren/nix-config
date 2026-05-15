@@ -1,6 +1,7 @@
 .idea
 .DS_Store
 TODO.md
+.claude
 
 # Nix
 result

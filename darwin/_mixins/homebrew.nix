@@ -47,11 +47,12 @@
       "bitwarden"
     ];
 
-    # Mac App Store apps managed via `mas` (mas itself is in nixpkgs)
+    # Mac App Store apps managed via `mas` (from nixpkgs, overlaid with unstable for the fix in
+    # https://github.com/mas-cli/mas/issues/1221 — requires mas 6.0.1+)
     masApps = {
       "Xcode"  = 497799835;
       "Magnet" = 441258766;
-      "Spark" = 1176895641;
+      "Spark"  = 1176895641;
     };
   };
 }
